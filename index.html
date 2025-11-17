@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>從翅膀到應用：鱗翅目的解剖學與生物學意義</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+
+    .presentation {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-container {
+      width: 90vw;
+      max-width: 1200px;
+      height: calc(90vw * 9 / 16);
+      max-height: 675px;
+      position: relative;
+      box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 0.5s;
+      padding: 35px 45px;
+      overflow-y: auto;
+    }
+
+
+    /* Ensure images / blocks don't exceed 1920 */
+    .slide * {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+
+
+
+    .slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .slide-1 {
+      background: linear-gradient(135deg, #0d2f4d 0%, #1a4d7a 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .slide-1 h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .slide-1 h2 {
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 25px;
+    }
+
+    .slide-1 .subtitle {
+      font-size: 18px;
+      font-style: italic;
+      margin-top: 15px;
+    }
+
+    .slide-content {
+      background: white;
+      color: #222;
+    }
+
+    .slide-content h2 {
+      color: #1a4d7a;
+      font-size: 32px;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #1a4d7a;
+      font-weight: 700;
+    }
+
+    .slide-content h3 {
+      color: #1a4d7a;
+      font-size: 22px;
+      margin: 16px 0 8px 0;
+      font-weight: 700;
+    }
+
+    .slide-content h4 {
+      color: #0d2f4d;
+      font-size: 18px;
+      margin: 12px 0 6px 0;
+      font-weight: 600;
+    }
+
+    .slide-content p {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      text-align: justify;
+    }
+
+    .slide-content ul {
+      margin-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .slide-content li {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 12px 0;
+    }
+
+    .image-placeholder {
+      background: #e9ecef;
+      border: 2px dashed #aaa;
+      border-radius: 6px;
+      padding: 30px 15px;
+      text-align: center;
+      margin: 12px 0;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .image-placeholder .icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+      opacity: 0.5;
+    }
+
+    .image-placeholder .label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .image-placeholder .description {
+      font-size: 13px;
+      color: #888;
+      font-style: italic;
+    }
+
+    .content-section {
+      background: #f5f5f5;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 4px;
+      border-left: 4px solid #1a4d7a;
+    }
+
+    .medical-term {
+      color: #1a4d7a;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .emphasis {
+      font-weight: 700;
+      color: #c9302c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    table th {
+      background: #1a4d7a;
+      color: white;
+      padding: 8px;
+      text-align: left;
+    }
+
+    table td {
+      border: 1px solid #ddd;
+      padding: 6px;
+    }
+
+    .nav-button {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-button:hover {
+      background: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .prev-button {
+      left: 20px;
+    }
+
+    .next-button {
+      right: 20px;
+    }
+
+    .slide-counter {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 8px 18px;
+      border-radius: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .fullscreen-button {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .slide::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: #1a4d7a;
+      border-radius: 4px;
+    }
+  </style>
+  <style>
+    /* === FIXED SLIDE SIZE PATCH (non-destructive) === */
+    body {
+      overflow: auto !important;
+    }
+
+    .presentation {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden !important;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slide-container {
+      width: 90vw !important;
+      height: calc(90vw * 9 / 16) !important;
+      max-width: 1200px;
+      max-height: 675px;
+      position: relative;
+      overflow: hidden !important;
+    }
+
+    .slide {
+      width: 100% !important;
+      height: 100% !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      position: absolute !important;
+      top: 0;
+      left: 0;
+    }
+
+    /* === END PATCH === */
+  </style>
+</head>
+
+<body>
+
+  <div class="presentation">
+    <div class="slide-container">
+
+      <!-- Slide 1 -->
+      <div class="slide slide-1 active">
+        <h1>從翅膀到醫學：<br>鱗翅目的解剖學與臨床意義</h1>
+        <h2>Lepidoptera in Biological Sciences</h2>
+        <p class="subtitle">整合昆蟲學、解剖學、生理學、病理學與轉譯醫學</p>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide slide-content">
+        <h2>完整生命週期</h2>
+        <p><span class="medical-term">完全變態（Holometabolous metamorphosis）</span>：卵→幼蟲→蛹→成蟲，各階段提供獨特的醫學研究價值。</p>
+
+        <div class="image-placeholder" style="min-height:180px;">
+          <div class="icon">📊</div>
+          <div class="label">【建議插入圖片】</div>
+          <div class="description">完整生命週期示意圖：標註各階段形態、時長、激素濃度（Ecdysone/JH）變化曲線</div>
+        </div>
+
+        <div class="two-column">
+          <div>
+            <h3>卵期（3-14天）</h3>
+            <p><strong>結構：</strong>多層卵殼（chorion），外層蠟質防水，內含微孔（micropyle）供精子進入、絨毛突（aeropyles）進行氣體交換</p>
+            <p><strong>醫學應用：</strong>卵殼奈米結構啟發藥物緩釋系統、仿生濾膜設計</p>
+
+            <h3>幼蟲期（2-8週，4-6齡）</h3>
+            <p><strong>特徵：</strong>咀嚼式口器、3對真足+5對腹足、發達絲腺、毒刺防禦結構</p>
+            <p><strong>醫學意義：</strong>毒毛引發接觸性皮膚炎、絲蛋白生物材料、抗菌肽研究</p>
+          </div>
+          <div>
+            <h3>蛹期（1-4週）</h3>
+            <p><strong>過程：</strong>組織分解（histolysis）-幼蟲器官凋亡；組織重建（histogenesis）-成蟲盤分化形成新器官</p>
+            <p><strong>醫學價值：</strong>幹細胞生物學、程序性細胞死亡機制、器官再生研究模型</p>
+
+            <h3>成蟲期（數天至6個月）</h3>
+            <p><strong>特徵：</strong>2對鱗片覆蓋翅膀、虹吸式口器、複眼與觸角</p>
+            <p><strong>醫學應用：</strong>複眼光學系統仿生、鱗片奈米結構生物感測器、神經科學研究</p>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <h4>內分泌調控</h4>
+          <p><span class="medical-term">蛻皮激素（Ecdysteroids）</span>誘導蛻皮與變態；<span
+              class="medical-term">保幼激素（JH）</span>維持幼蟲特徵。兩者平衡精密調控發育進程，為類固醇受體相關疾病研究提供模型。</p>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide slide-content">
+        <h2>卵期：卵形成機制與胚胎發育</h2>
+
+        <h3>一、卵形成（Oogenesis）：從卵巢到成熟卵</h3>
+
+        <div class="image-placeholder">
+          <div class="icon">🔬</div>
+          <div class="label">【建議插入圖片】</div>
+          <div class="description">卵巢小管結構圖：顯示8個ovarioles排列、濾泡在小管內的發育階段（從頂端新形成→基部成熟釋放）、單一濾泡的細胞組成（1卵母細胞+7滋養細胞+濾泡細胞層）</div>
+        </div>
+
+        <h4>1. 卵巢結構</h4>
+        <ul>
+          <li><strong>卵巢組成：</strong>每個雌蟲具<span class="emphasis">8個卵巢小管（Ovarioles）</span></li>
+          <li><strong>濾泡排列：</strong>每個小管內含數百至數千個<span class="medical-term">卵濾泡（Ovarian follicles）</span>，呈珠串狀排列</li>
+          <li><strong>發育梯度：</strong>新濾泡在小管<span class="emphasis">頂端（germarium）</span>週期性形成，成熟卵在<span
+              class="emphasis">基部</span>釋放至輸卵管</li>
+          <li><strong>同步性：</strong>部分物種所有小管發育同步（一次產卵），部分非同步（持續產卵）</li>
+        </ul>
+
+        <h4>2. 卵濾泡的細胞組成（鱗翅目特色）</h4>
+        <p>鱗翅目屬於<span class="medical-term">端滋式卵發生（Telotrophic meroistic oogenesis）</span>類型：</p>
+
+        <div class="two-column">
+          <div>
+            <h5>核心細胞（來自同一母細胞分裂）</h5>
+            <ul>
+              <li><span class="medical-term">1個卵母細胞（Oocyte）</span>：
+                <ul>
+                  <li>將發育成卵子的中心細胞</li>
+                  <li>直徑從20 μm增至2-3 mm（增加10⁴-10⁵倍體積）</li>
+                  <li>具極性：動物極（anterior）與植物極（posterior）</li>
+                </ul>
+              </li>
+              <li><span class="medical-term">7個滋養細胞（Nurse cells/Trophocytes）</span>：
+                <ul>
+                  <li>與卵母細胞為細胞分裂的姐妹細胞</li>
+                  <li>通過<span class="emphasis">開放的細胞質橋（Ring canals）</span>相連，直徑1-5 μm</li>
+                  <li>進行<span class="emphasis">核內多倍體複製（Endopolyploidy）</span>：核DNA複製但不分裂，可達128C-512C（人類為2C）</li>
+                  <li>功能：高效合成RNA、蛋白質、脂質，通過細胞質橋運輸至卵母細胞</li>
+                  <li>命運：卵黃發生後期退化，內容物完全轉移至卵母細胞</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h5>支持細胞</h5>
+            <ul>
+              <li><span class="medical-term">濾泡細胞（Follicle cells/Follicular epithelium）</span>：
+                <ul>
+                  <li>單層扁平至柱狀上皮，包圍卵母細胞與滋養細胞</li>
+                  <li>數量：初期約100個→晚期增至數千個</li>
+                  <li>功能：
+                    <ul>
+                      <li>分泌卵黃膜（Vitelline envelope）</li>
+                      <li>分泌卵殼（Chorion）</li>
+                      <li>調節卵母細胞攝取營養物質</li>
+                      <li>提供極性信號（anterior-posterior axis）</li>
+                    </ul>
+                  </li>
+                  <li>特化：部分濾泡細胞形成<span class="emphasis">受精孔裝置（Micropylar apparatus）</span>與<span
+                      class="emphasis">氣門（Aeropyles）</span></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <h4>3. 卵黃發生（Vitellogenesis）</h4>
+        <p>這是卵子快速生長的關鍵階段，持續時間佔整個卵發生的60-80%。</p>
+
+        <div class="content-section">
+          <h5>卵黃原蛋白（Vitellogenin）攝取機制</h5>
+          <ul>
+            <li><strong>來源：</strong>主要由<span class="emphasis">脂肪體（Fat body）</span>合成，分泌至血淋巴</li>
+            <li><strong>分子特性：</strong>大分子蛋白（分子量180-220 kDa），富含脂質與磷酸基團</li>
+            <li><strong>攝取途徑：</strong>
+              <ul>
+                <li>卵母細胞表面具<span class="medical-term">卵黃原蛋白受體（Vitellogenin receptor, VgR）</span></li>
+                <li>受體介導的內吞作用（Receptor-mediated endocytosis）</li>
+                <li>內化後在細胞內切割成<span class="emphasis">卵黃蛋白（Vitellin）</span>並儲存於卵黃顆粒中</li>
+              </ul>
+            </li>
+            <li><strong>調控：</strong>保幼激素（JH）刺激脂肪體合成Vg並促進卵母細胞攝取</li>
+            <li><strong>攝取量：</strong>可達卵子乾重的30-60%</li>
+          </ul>
+
+          <h5>卵黃膜（Vitelline envelope）沉積</h5>
+          <ul>
+            <li><strong>時機：</strong>卵黃發生中後期，在濾泡細胞與卵母細胞之間形成</li>
+            <li><strong>組成：</strong>糖蛋白複合體，由濾泡細胞與卵母細胞共同分泌</li>
+            <li><strong>厚度：</strong>0.5-3 μm</li>
+            <li><strong>結構：</strong>多孔網狀，允許卵黃原蛋白等大分子通過，但在受精後交聯硬化成受精膜</li>
+            <li><strong>功能：</strong>
+              <ul>
+                <li>調節物質進出卵子</li>
+                <li>受精後阻止多精入卵（polyspermy block）</li>
+                <li>提供機械支撐</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <h4>4. 卵殼形成（Chorion formation/Choriogenesis）</h4>
+        <p>當卵母細胞生長停止（直徑達最終大小）後，濾泡細胞開始分泌卵殼，標誌卵子<span class="emphasis">生理上與周圍環境獨立</span>。</p>
+
+        <div class="two-column">
+          <div>
+            <h5>卵殼的分層結構</h5>
+            <ul>
+              <li><strong>內卵殼層（Endochorion）：</strong>
+                <ul>
+                  <li>首先沉積，富含交聯蛋白纖維</li>
+                  <li>提供機械強度（抗壓10-50 MPa）</li>
+                  <li>允許體積微調以容納胚胎生長</li>
+                </ul>
+              </li>
+              <li><strong>外卵殼層（Exochorion）：</strong>
+                <ul>
+                  <li>後期沉積，含Chorion proteins（15-100 kDa）</li>
+                  <li>厚度：5-20 μm（物種差異大）</li>
+                  <li>表面紋路：多邊形、脊紋、網狀（種特異性，分類學價值）</li>
+                </ul>
+              </li>
+              <li><strong>蠟質層（Wax layer）：</strong>
+                <ul>
+                  <li>最外層，厚0.5-2 μm</li>
+                  <li>長鏈烴類（C25-C31）</li>
+                  <li>超疏水（水接觸角140-160°）</li>
+                  <li>防止水分散失（卵可存活數週至數月）</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h5>卵殼的特化結構</h5>
+            <ul>
+              <li><span class="medical-term">受精孔裝置（Micropylar apparatus）</span>：
+                <ul>
+                  <li>位置：通常在動物極（anterior pole）</li>
+                  <li>結構：1個或數個管狀通道，內徑1-3 μm</li>
+                  <li>形成：特化的濾泡細胞排列形成通道，然後退化留下孔道</li>
+                  <li>功能：唯一允許精子進入的路徑</li>
+                  <li>導引機制：孔道內壁具化學吸引物質引導精子</li>
+                </ul>
+              </li>
+              <li><span class="medical-term">氣門（Aeropyles）</span>：
+                <ul>
+                  <li>密度：每平方微米數個至數十個</li>
+                  <li>直徑：0.1-0.5 μm（遠小於micropyle）</li>
+                  <li>分布：均勻分布於卵殼表面</li>
+                  <li>結構：貫穿卵殼的微細管道</li>
+                  <li>功能：胚胎發育期間的氣體交換（O₂進、CO₂出）</li>
+                  <li>特性：疏水性防止水分入侵，但允許氣體擴散</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="image-placeholder">
+          <div class="icon">🔬</div>
+          <div class="label">【建議插入圖片】</div>
+          <div class="description">卵殼橫截面電鏡圖（TEM）：標示蠟質層、外卵殼層、內卵殼層、卵黃膜的相對位置與厚度；SEM圖顯示表面紋路、micropyle開口、aeropyles分布</div>
+        </div>
+
+        <div class="content-section">
+          <h5>卵殼形成的時間進程</h5>
+          <ul>
+            <li><strong>初期（0-12h）：</strong>濾泡細胞增殖並極性化</li>
+            <li><strong>中期（12-36h）：</strong>內卵殼層沉積，主要chorion蛋白基因表達高峰</li>
+            <li><strong>晚期（36-48h）：</strong>外卵殼層與蠟質層沉積，表面雕刻形成</li>
+            <li><strong>終末期（48-60h）：</strong>濾泡細胞凋亡，卵殼完全硬化</li>
+          </ul>
+        </div>
+
+        <h3>二、胚胎發育階段（Embryogenesis）</h3>
+        <p>卵殼形成完成後，若已受精，胚胎發育隨即啟動。</p>
+
+        <div class="two-column">
+          <div>
+            <h4>Stage 1: 卵裂（0-8h）</h4>
+            <ul>
+              <li>表面卵裂（Superficial cleavage）：核分裂但細胞質未分割</li>
+              <li>合子核快速同步分裂（S-M期交替，無G期）</li>
+              <li>核遷移至卵周圍形成囊胚層（Blastoderm）</li>
+            </ul>
+
+            <h4>Stage 2: 原腸形成（8-24h）</h4>
+            <ul>
+              <li>三胚層分化：外、中、內胚層</li>
+              <li>Hox基因、gap genes、pair-rule genes依序表達建立體軸</li>
+            </ul>
+
+            <h4>Stage 3: 節段化（24-48h）</h4>
+            <ul>
+              <li>體節由前至後依序形成</li>
+              <li>附肢芽（頭部、胸部、腹部）出現</li>
+              <li>神經板摺疊成神經管</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Stage 4: 器官發生（48h-孵化）</h4>
+            <ul>
+              <li>消化道：前腸、中腸、後腸分化</li>
+              <li>循環系統：背血管形成，血球細胞分化</li>
+              <li>呼吸系統：氣管由外胚層內陷</li>
+              <li>神經系統：腦節段、腹神經索發育</li>
+              <li>表皮：開始分泌幾丁質角質層</li>
+            </ul>
+
+            <h4>Stage 5: 孵化（Hatching）</h4>
+            <ul>
+              <li>一齡幼蟲分泌蛋白水解酶（Chorionase）溶解卵殼內層</li>
+              <li>時機由發育階段、溫度、光週期決定</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-section" style="background:#f0f8ff; border-left-color:#2e6da4;">
+          <h3>三、生物學與技術應用</h3>
+
+          <h4>發育生物學（Developmental biology）</h4>
+          <ul>
+            <li><strong>細胞分化研究：</strong>滋養細胞的核內多倍體化機制，理解細胞如何在不分裂情況下擴大代謝能力</li>
+            <li><strong>細胞間通訊：</strong>細胞質橋的物質轉運機制，應用於理解神經元間的突觸傳遞、癌細胞轉移</li>
+            <li><strong>極性建立：</strong>卵母細胞anterior-posterior軸的分子機制（Gurken/EGFR pathway），應用於幹細胞定向分化</li>
+            <li><strong>受體介導內吞：</strong>VgR系統為研究脂蛋白代謝、LDL受體相關疾病提供模型</li>
+          </ul>
+
+          <h4>生物材料學（Biomaterials）</h4>
+          <ul>
+            <li><strong>仿生藥物緩釋系統：</strong>模仿卵殼多層結構（內層控強度、外層防水）設計微膠囊，實現時控釋放</li>
+            <li><strong>超疏水塗層：</strong>蠟質層的分子排列啟發醫療器材表面處理，減少細菌附著與血栓形成</li>
+            <li><strong>組織工程支架：</strong>卵黃膜的多孔網狀結構啟發可降解支架設計，允許細胞遷移與營養交換</li>
+          </ul>
+
+          <h4>生殖生物學（Reproductive medicine）</h4>
+          <ul>
+            <li><strong>體外受精（IVF）：</strong>理解卵殼屏障機制優化人類卵子體外成熟技術</li>
+            <li><strong>多精阻斷：</strong>卵黃膜受精後交聯機制（cortical reaction）的研究應用於改善IVF成功率</li>
+            <li><strong>卵子冷凍保存：</strong>研究卵殼與卵黃膜如何保護卵子抵抗滲透壓變化</li>
+          </ul>
+
+          <h4>奈米科技（Nanotechnology）</h4>
+          <ul>
+            <li><strong>分子篩與濾膜：</strong>模仿aeropyles的選擇性通透結構設計血液透析膜、水處理濾膜</li>
+            <li><strong>生物感測器：</strong>利用卵殼表面奈米紋路的規則性設計光學/電化學感測器</li>
+          </ul>
+        </div>
+
+        <p class="reference" style="margin-top:15px; font-size:13px; color:#666;">參考文獻：Giorgi, F., & Deri, P. (1976).
+          Egg formation in Lepidoptera. <i>Developmental Biology</i>, 49(2), 529-548. / Telfer, W.H. (2009). Egg
+          formation in Lepidoptera. <i>Journal of Insect Physiology</i>, 55(11), 953-963.</p>
+
+        <div class="content-section"
+          style="background:linear-gradient(to right, #fff5f0, #ffe8e0); border-left-color:#E07A5F; margin-top:20px;">
+          <h3>🌾 卵殼結構的實用價值：害蟲防治應用</h3>
+
+          <p style="font-size:16px; line-height:1.6; margin-bottom:15px;">
+            前述的卵殼超微結構研究不僅具學術價值，更直接應用於<span class="emphasis">農業害蟲管理</span>。同樣是鱗翅目，<span
+              class="medical-term">害蟲的卵殼特徵</span>成為辨識、監測與防治的關鍵工具。理解卵殼結構如何影響害蟲生存，為<span
+              class="emphasis">整合害蟲管理（Integrated Pest Management, IPM）</span>提供科學基礎。
+          </p>
+
+          <h4>一、三種重要鱗翅目害蟲</h4>
+
+          <table style="font-size:14px; margin-top:10px;">
+            <tr>
+              <th style="width:22%;">物種（科）</th>
+              <th style="width:25%;">主要危害作物</th>
+              <th style="width:28%;">經濟損失</th>
+              <th style="width:25%;">卵的特徵</th>
+            </tr>
+            <tr>
+              <td><strong>蘋果蠹蛾</strong><br><i>Cydia pomonella</i><br>（捲葉蛾科 Tortricidae）</td>
+              <td>蘋果、梨、桃、核果類</td>
+              <td>全球蘋果產業最嚴重害蟲，損失可達30-50%</td>
+              <td>扁平圓盤狀，直徑1 mm，半透明白色，表面光滑</td>
+            </tr>
+            <tr>
+              <td><strong>綠夜盜蟲</strong><br><i>Heliothis virescens</i><br>（夜蛾科 Noctuidae）</td>
+              <td>棉花、菸草、番茄、玉米</td>
+              <td>美國棉花年損失達2億美元</td>
+              <td>半球形，直徑0.5 mm，奶白色，表面具放射狀脊紋</td>
+            </tr>
+            <tr>
+              <td><strong>棉葉蟲/甜菜夜蛾</strong><br><i>Spodoptera littoralis</i><br>（夜蛾科 Noctuidae）</td>
+              <td>多食性：棉花、蔬菜、花卉、糧食作物</td>
+              <td>地中海、非洲、中東主要害蟲，損失達作物產量20-80%</td>
+              <td>半球形，直徑0.6 mm，初產黃色後轉褐色，表面具網狀紋路</td>
+            </tr>
+          </table>
+
+          <p style="margin-top:12px; font-size:15px; font-style:italic; color:#666;">
+            <strong>共通點：</strong>都屬鱗翅目、完全變態、幼蟲為主要危害期，但卵期是<span class="emphasis">最易監測與防治的階段</span>。
+          </p>
+
+          <div class="image-placeholder" style="min-height:140px; margin-top:15px;">
+            <div class="icon">🔬</div>
+            <div class="label">【建議插入圖片】</div>
+            <div class="description">三種害蟲卵的SEM並列圖：標註各自的表面紋路特徵（蘋果蠹蛾-光滑、綠夜盜蟲-放射狀脊紋、棉葉蟲-網狀紋路）、呼吸孔位置、大小比例尺</div>
+          </div>
+
+          <div class="two-column" style="margin-top:15px;">
+            <div>
+              <h4>二、卵殼結構的辨識價值</h4>
+
+              <h5>1. 形態學鑑定特徵</h5>
+              <ul style="font-size:15px;">
+                <li><strong>表面紋路：</strong>
+                  <ul>
+                    <li>蘋果蠹蛾：光滑或微細顆粒</li>
+                    <li>綠夜盜蟲：放射狀脊紋（20-30條從頂端發散）</li>
+                    <li>棉葉蟲：六角形網格狀，每格邊長5-10 μm</li>
+                  </ul>
+                </li>
+                <li><strong>呼吸孔（Aeropyles）分布：</strong>
+                  <ul>
+                    <li>密度、排列模式、孔徑大小（0.1-0.5 μm）</li>
+                    <li>在SEM下可清晰分辨不同物種</li>
+                  </ul>
+                </li>
+                <li><strong>卵殼厚度與層數：</strong>
+                  <ul>
+                    <li>影響機械強度與藥劑滲透性</li>
+                    <li>蘋果蠹蛾卵殼較薄（5-8 μm）</li>
+                    <li>夜蛾科卵殼較厚（10-15 μm）</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <h5>2. 植物�疫與害蟲監測</h5>
+              <ul style="font-size:15px;">
+                <li>進口水果檢疫：透過卵殼特徵快速鑑定蘋果蠹蛾</li>
+                <li>田間調查：卵塊形態、顏色、產卵位置（葉背/果實/莖部）用於種類判定</li>
+                <li>預警系統：卵密度監測預測幼蟲爆發時間</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4>三、卵殼與農藥滲透性</h4>
+
+              <h5>1. 物理屏障效應</h5>
+              <ul style="font-size:15px;">
+                <li><strong>蠟質層（Wax layer）：</strong>
+                  <ul>
+                    <li>厚度0.5-2 μm，疏水性強</li>
+                    <li>阻擋水性藥劑滲透</li>
+                    <li>需使用油劑或展著劑（surfactant）</li>
+                  </ul>
+                </li>
+                <li><strong>卵殼緻密度：</strong>
+                  <ul>
+                    <li>夜蛾科卵殼多層結構更緻密</li>
+                    <li>對常規殺蟲劑抗性較高</li>
+                    <li>需更高劑量或專用殺卵劑</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <h5>2. 專用殺卵劑（Ovicides）</h5>
+              <ul style="font-size:15px;">
+                <li><strong>昆蟲生長調節劑（IGR）：</strong>
+                  <ul>
+                    <li>模擬保幼激素（JH）：Pyriproxyfen, Fenoxycarb</li>
+                    <li>抑制蛻皮激素：Tebufenozide, Methoxyfenozide</li>
+                    <li>干擾胚胎發育，卵無法孵化</li>
+                  </ul>
+                </li>
+                <li><strong>礦物油（Mineral oil）：</strong>
+                  <ul>
+                    <li>覆蓋卵表面阻塞呼吸孔</li>
+                    <li>胚胎窒息死亡</li>
+                    <li>對有機農業友善</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <h5>3. 卵殼特性影響防治策略</h5>
+              <ul style="font-size:15px;">
+                <li><strong>蘋果蠹蛾：</strong>卵殼薄，易受油劑或IGR影響，卵期防治效果佳</li>
+                <li><strong>夜蛾類：</strong>卵殼厚且具保護性卵毛覆蓋（雌蛾產卵時附著腹部鱗毛），藥劑難滲透，需在卵孵化前施藥或使用系統性藥劑</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4>四、整合害蟲管理（IPM）中的卵期策略</h4>
+
+          <div class="two-column" style="margin-top:12px;">
+            <div class="content-section" style="background:#f4fdf4;">
+              <h5>📊 監測與預警</h5>
+              <ul style="font-size:15px;">
+                <li><strong>性費洛蒙陷阱：</strong>捕捉成蟲，推算產卵高峰</li>
+                <li><strong>卵塊調查：</strong>定期檢查作物（如每週調查50株，記錄卵塊數量與位置）</li>
+                <li><strong>累積溫度模型：</strong>預測卵孵化時間（如蘋果蠹蛾卵需累積50-70度日孵化）</li>
+                <li><strong>經濟危害水平（EIL）：</strong>達到特定卵密度（如每株10個卵塊）才施藥，避免過度用藥</li>
+              </ul>
+            </div>
+
+            <div class="content-section" style="background:#f4fdf4;">
+              <h5>🐞 生物防治</h5>
+              <ul style="font-size:15px;">
+                <li><strong>卵寄生蜂：</strong>
+                  <ul>
+                    <li><i>Trichogramma</i>屬（赤眼蜂）：寄生多種鱗翅目卵</li>
+                    <li>雌蜂產卵於害蟲卵內，幼蜂取食胚胎</li>
+                    <li>寄生率可達60-90%（釋放技術成熟）</li>
+                  </ul>
+                </li>
+                <li><strong>捕食性天敵：</strong>瓢蟲、草蛉幼蟲主動捕食卵與初孵幼蟲</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="content-section" style="background:#f0f8ff; margin-top:12px;">
+            <h5>🌱 文化防治與物理防治</h5>
+            <ul style="font-size:15px;">
+              <li><strong>移除卵塊：</strong>人工摘除葉背卵塊（適用小面積或有機農場）</li>
+              <li><strong>破壞產卵環境：</strong>清除田間雜草（減少夜蛾類隱蔽產卵地）</li>
+              <li><strong>作物輪作：</strong>打斷害蟲世代循環，降低卵的存活率</li>
+              <li><strong>防蟲網：</strong>物理阻隔成蟲飛入產卵（設施栽培）</li>
+            </ul>
+          </div>
+
+          <h4>五、醫學與公共衛生延伸意義</h4>
+
+          <ul style="font-size:15px; margin-top:12px;">
+            <li><strong>減少農藥暴露風險：</strong>
+              <ul>
+                <li>精準的卵期防治（選擇性殺卵劑 + 生物防治）可<span class="emphasis">減少廣效性殺蟲劑使用50-70%</span></li>
+                <li>降低農民職業暴露與消費者食品殘留風險</li>
+                <li>減少環境污染與非目標生物（如蜜蜂、天敵）死亡</li>
+              </ul>
+            </li>
+            <li><strong>仿生學啟示：</strong>
+              <ul>
+                <li>卵殼的選擇性滲透屏障（允許氣體交換但阻擋大分子）啟發<span class="medical-term">藥物控釋膠囊</span>設計</li>
+                <li>卵殼表面微結構的疏水特性應用於<span class="medical-term">醫療器材防污塗層</span></li>
+              </ul>
+            </li>
+            <li><strong>同源對比的科學價值：</strong>
+              <ul>
+                <li>家蠶（益蟲）與害蟲共享卵形成的基本機制（濾泡細胞、卵黃發生、卵殼沉積）</li>
+                <li>但害蟲演化出更厚的卵殼、更強的環境耐受性、更隱蔽的產卵行為</li>
+                <li>對比研究揭示：<span class="emphasis">相同的生物學基礎，不同的演化壓力，導致截然不同的生態策略</span></li>
+              </ul>
+            </li>
+          </ul>
+
+          <div
+            style="background:#fffbf0; padding:15px; border-radius:6px; margin-top:15px; border-left:5px solid #E07A5F;">
+            <h4 style="color:#E07A5F; margin-bottom:10px;">🎯 小結：從基礎到應用的完整循環</h4>
+            <p style="font-size:16px; line-height:1.6;">
+              研究家蠶等模式生物的<strong>卵形成機制</strong>，讓我們理解生命如何建構；研究害蟲的<strong>卵殼特徵</strong>，則讓我們學會如何保護農業生產與人類健康。<span
+                class="emphasis">同一個鱗翅目，一體兩面：</span>
+            </p>
+            <ul style="font-size:15px; margin-top:10px;">
+              <li><strong>基礎研究</strong>（模式生物）→ 揭示普遍規律、建立理論框架</li>
+              <li><strong>應用研究</strong>（害蟲）→ 轉化為實際工具、解決現實問題</li>
+              <li><strong>知識循環</strong> → 應用中發現新問題，推動基礎研究深化</li>
+            </ul>
+            <p style="margin-top:10px; font-style:italic; color:#666; font-size:15px;">
+              這正是<span class="medical-term">轉譯科學（Translational
+                Science）</span>的精髓：<strong>從實驗室到田野，從分子到生態系統，知識的價值在於其可轉化性。</strong>
+            </p>
+          </div>
+        </div>
+
+        <p class="reference" style="margin-top:15px; font-size:13px; color:#666;">參考文獻：Hinton, H.E. (1981). Biology of
+          Insect Eggs. Pergamon Press. / Southwood, T.R.E. & Henderson, P.A. (2000). Ecological Methods (3rd ed.).
+          Blackwell Science.</p>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide slide-content">
+      <h2>幼蟲解剖與毒刺系統</h2>
+
+      <div class="image-placeholder" style="min-height:200px;">
+        <div class="icon">📐</div>
+        <div class="label">【建議插入圖片】</div>
+        <div class="description">幼蟲全身解剖圖：頭部capsule、口器、胸部三節（真足）、腹部十節（腹足、氣門）</div>
+      </div>
+
+      <h3>一、外部形態</h3>
+      <h4>頭部（Cephalic region）</h4>
+      <ul>
+        <li><span class="medical-term">頭殼</span>：硬化外骨骼，寬度用於齡期鑑定（Dyar's rule：每次蛻皮×1.4）</li>
+        <li><span class="medical-term">咀嚼式口器</span>：大顎（具切割齒、臼齒）、小顎、下唇（含吐絲器）</li>
+        <li><span class="medical-term">感覺器</span>：6對單眼、3節觸角（化學感受器密布）</li>
+      </ul>
+
+      <h4>胸部（T1-T3）</h4>
+      <ul>
+        <li>3對真足：5節分節（基節→轉節→腿節→脛節→跗節），末端具單爪</li>
+      </ul>
+
+      <h4>腹部（A1-A10）</h4>
+      <ul>
+        <li>5對腹足（A3-A6, A10）：肉質不分節，末端小鉤環（crochets）提供附著力</li>
+        <li>9對氣門（T1, A1-A8）：具閉合瓣膜</li>
+      </ul>
+
+      <div class="two-column">
+        <div class="content-section" style="background:#fff5f5; border-left-color:#c9302c;">
+          <h3>二、毒刺防禦系統</h3>
+          <div class="image-placeholder" style="min-height:120px;">
+            <div class="icon">⚠️</div>
+            <div class="label">【建議插入圖片】</div>
+            <div class="description">毒刺顯微結構：縱切面與橫截面，標示中空管腔、毒液腔、倒鉤</div>
+          </div>
+
+          <h4>刺蛾科毒刺結構</h4>
+          <ul>
+            <li>長度0.5-3 mm，直徑10-80 μm</li>
+            <li>中空管狀，壁厚2-5 μm</li>
+            <li>高度硬化幾丁質，易斷裂</li>
+            <li>部分具倒鉤（5-20 μm）</li>
+            <li>基部連毒液腺，容積5-50 nL</li>
+          </ul>
+        </div>
+
+        <div class="content-section" style="background:#fff5f5; border-left-color:#c9302c;">
+          <h4>毒液生化組成</h4>
+          <table>
+            <tr>
+              <th>成分</th>
+              <th>濃度/作用</th>
+            </tr>
+            <tr>
+              <td>組織胺</td>
+              <td>5-50 μg/mg，血管擴張</td>
+            </tr>
+            <tr>
+              <td>血清素</td>
+              <td>神經傳導物，搔癢</td>
+            </tr>
+            <tr>
+              <td>絲胺酸蛋白酶</td>
+              <td>破壞細胞外基質</td>
+            </tr>
+            <tr>
+              <td>透明質酸酶</td>
+              <td>增加組織通透性</td>
+            </tr>
+            <tr>
+              <td>磷脂酶A₂</td>
+              <td>破壞細胞膜</td>
+            </tr>
+            <tr>
+              <td>神經肽</td>
+              <td>激活痛覺受體</td>
+            </tr>
+            <tr>
+              <td>過敏原蛋白</td>
+              <td>15-70 kDa，IgE反應</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h3>三、內部器官概要</h3>
+        <p><strong>消化系統：</strong>前腸（咽、食道、嗉囊）→中腸（主要消化吸收，具盲囊、圍食膜）→後腸（水分再吸收）</p>
+        <p><strong>絲腺：</strong>一對極長管狀腺（體長50-60%），分泌絲蛋白（fibroin）與絲膠（sericin），醫學用於組織工程支架、傷口敷料</p>
+        <p><strong>脂肪體：</strong>營養儲存、代謝中樞、解毒、免疫（合成抗菌肽cecropin）</p>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide slide-content">
+      <h2>蛹期組織重組：組織重建與生物學啟示</h2>
+
+      <div class="image-placeholder" style="min-height:180px;">
+        <div class="icon">🔄</div>
+        <div class="label">【建議插入圖片】</div>
+        <div class="description">變態時間軸：激素濃度（Ecdysone/JH）、組織變化（肌肉/腸道分解、成蟲盤增殖）、基因表達模式</div>
+      </div>
+
+      <h3>一、組織分解（Histolysis）</h3>
+      <h4>激素調控階層</h4>
+      <ul>
+        <li>PTTH→前胸腺→合成ecdysone→轉化為20E（活性形式）</li>
+        <li>20E與EcR+USP核受體結合→基因級聯：早期基因（E74, E75, BR-C）→晚期基因（凋亡相關）</li>
+      </ul>
+
+      <h4>凋亡執行途徑</h4>
+      <ul>
+        <li><strong>Caspase級聯：</strong>DRONC（啟動子）→DrICE, DCP-1（效應子）切割細胞骨架</li>
+        <li><strong>線粒體途徑：</strong>Reaper/Hid/Grim抑制IAP→線粒體外膜通透化→細胞色素c釋放</li>
+        <li><strong>自噬：</strong>Atg基因上調→自噬體形成→與凋亡協同完全分解細胞</li>
+      </ul>
+
+      <h4>組織特異性分解</h4>
+      <table>
+        <tr>
+          <th>組織</th>
+          <th>分解程度</th>
+          <th>時間</th>
+          <th>機制</th>
+        </tr>
+        <tr>
+          <td>幼蟲肌肉</td>
+          <td>>95%</td>
+          <td>24-48h</td>
+          <td>凋亡+自噬</td>
+        </tr>
+        <tr>
+          <td>腸道上皮</td>
+          <td>完全</td>
+          <td>12-36h</td>
+          <td>凋亡為主</td>
+        </tr>
+        <tr>
+          <td>脂肪體</td>
+          <td>50-70%</td>
+          <td>48-72h</td>
+          <td>自噬為主</td>
+        </tr>
+        <tr>
+          <td>絲腺</td>
+          <td>完全</td>
+          <td>36-60h</td>
+          <td>凋亡</td>
+        </tr>
+        <tr>
+          <td>神經系統</td>
+          <td>重組</td>
+          <td>整個蛹期</td>
+          <td>選擇性凋亡</td>
+        </tr>
+      </table>
+
+      <div class="two-column">
+        <div class="content-section" style="background:#f4fdf4; border-left-color:#3c763d;">
+          <h3>二、組織重建（Histogenesis）</h3>
+          <h4>成蟲盤（Imaginal discs）</h4>
+          <p>幼蟲期已存在的未分化細胞團，蛹期爆發性增殖分化形成成蟲器官</p>
+          <ul>
+            <li>眼觸角盤→複眼、觸角、頭殼</li>
+            <li>翅盤（4個）→前後翅+胸部背板</li>
+            <li>腿盤（6個）→6條腿</li>
+            <li>生殖盤→外生殖器</li>
+            <li>細胞數：從~100增至~50,000</li>
+          </ul>
+
+          <div class="image-placeholder" style="min-height:100px;">
+            <div class="icon">🧬</div>
+            <div class="label">【建議插入圖片】</div>
+            <div class="description">成蟲盤發育：幼蟲體內位置→蛹期外翻增殖→成蟲對應結構</div>
+          </div>
+        </div>
+
+        <div class="content-section" style="background:#f4fdf4; border-left-color:#3c763d;">
+          <h4>分子調控</h4>
+          <p><strong>位置資訊：</strong></p>
+          <ul>
+            <li>Hox基因決定區域身份</li>
+            <li>前後軸：Hedgehog梯度→誘導Dpp（BMP）</li>
+            <li>背腹軸：Dpp與Wingless（Wnt）正交梯度</li>
+          </ul>
+          <p><strong>增殖與分化：</strong></p>
+          <ul>
+            <li>Insulin/IGF、TOR pathway促進生長</li>
+            <li>Notch pathway產生細胞多樣性</li>
+            <li>EGFR pathway調控分化與遷移</li>
+          </ul>
+          <p><strong>形態發生：</strong>外翻、細胞遷移、選擇性凋亡雕塑器官</p>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h3>三、組織再生生物學啟示</h3>
+        <p><strong>幹細胞：</strong>成蟲盤多能性特徵、微環境調控→應用於iPSC培養、定向分化</p>
+        <p><strong>器官再生：</strong>完整器官重建機制→肢體再生研究、血管化策略</p>
+        <p><strong>癌症治療：</strong>凋亡途徑保守性→發現抗癌藥物靶點、自噬與凋亡平衡優化腫瘤清除</p>
+        <p><strong>組織工程：</strong>模仿BMP/Wnt梯度設計生物反應器、3D列印位置特異性因子釋放支架</p>
+      </div>
+    </div>
+
+    <!-- Slide 6: Silkworm Model Organism -->
+    <div class="slide slide-content">
+      <h2>鱗翅目的模式生物：家蠶的研究貢獻</h2>
+      <p style="font-size:16px; margin-bottom:16px;">在鱗翅目中，<span class="medical-term">家蠶（<i>Bombyx
+            mori</i>）</span>因其獨特的生物學特性與工業化養殖優勢，成為重要的醫學研究平台。家蠶的貢獻基於<span
+          class="emphasis">核心分子機制的演化保守性</span>（與所有昆蟲共享），結合其<span class="emphasis">體型與可馴化性的獨特優勢</span>。</p>
+
+      <h3>一、蝶 vs 蛾的生物學差異</h3>
+      <div class="two-column">
+        <div>
+          <h4>🦋 蝴蝶</h4>
+          <ul>
+            <li><strong>活動：</strong>日行性</li>
+            <li><strong>觸角：</strong>棒狀</li>
+            <li><strong>翅膀：</strong>豎立於背部</li>
+            <li><strong>感覺：</strong>視覺主導</li>
+            <li><strong>蛹型：</strong>被蛹（裸露）</li>
+          </ul>
+        </div>
+        <div>
+          <h4>🦗 蛾類</h4>
+          <ul>
+            <li><strong>活動：</strong>夜行性</li>
+            <li><strong>觸角：</strong>羽毛狀/絲狀</li>
+            <li><strong>翅膀：</strong>平展或屋脊狀</li>
+            <li><strong>感覺：</strong>嗅覺主導</li>
+            <li><strong>蛹型：</strong>離蛹（包於繭中）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-section" style="background:#fffbf0;">
+        <h4>🔬 共享核心機制</h4>
+        <p>蝶與蛾在<span
+            class="emphasis">細胞與分子層次高度相似</span>：完全變態、蛻皮激素/保幼激素調控、EGFR/Notch/Wnt訊號通路、先天免疫系統、代謝途徑均高度保守。這使得<strong>對蛾類的研究可推論至整個鱗翅目</strong>。
+        </p>
+      </div>
+
+      <h3>二、家蠶作為理想研究平台</h3>
+
+      <div class="image-placeholder" style="min-height:120px;">
+        <div class="icon">🐛</div>
+        <div class="label">【建議插入圖片】</div>
+        <div class="description">家蠶生命週期：卵→五齡幼蟲（5-7 cm）→結繭→蛹（2-3 cm）→成蟲，標註各階段時長與研究用途</div>
+      </div>
+
+      <div class="two-column">
+        <div>
+          <h4>生物學特性</h4>
+          <ul>
+            <li><strong>體型大：</strong>五齡幼蟲5-7 cm，血淋巴300-500 μL（果蠅僅1-2 μL）</li>
+            <li><strong>世代週期：</strong>28-30天，適中研究時程</li>
+            <li><strong>繁殖力：</strong>雌蟲產卵300-500粒</li>
+            <li><strong>飼養簡單：</strong>人工飼料或桑葉，室溫25°C</li>
+          </ul>
+        </div>
+        <div>
+          <h4>馴化與遺傳</h4>
+          <ul>
+            <li><strong>完全馴化：</strong>5000年選育，喪失野外生存能力</li>
+            <li><strong>基因體：</strong>2008年定序完成（432 Mb, 28染色體，~14,623基因）</li>
+            <li><strong>工業化：</strong>全球年產繭70萬噸，養殖技術成熟</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>三、研究應用</h3>
+
+      <div class="two-column">
+        <div class="content-section success" style="background:#f4fdf4;">
+          <h4>🧪 藥物毒性測試</h4>
+          <ul>
+            <li><strong>優勢：</strong>倫理爭議小、成本為小鼠1/50-1/100、高通量篩選</li>
+            <li><strong>測試類型：</strong>急性毒性（LD50）、發育毒性、神經毒性、免疫毒性、肝毒性類比</li>
+            <li><strong>驗證：</strong>對化療藥（阿黴素、紫杉醇）、抗生素的毒性反應與哺乳類高度一致</li>
+          </ul>
+        </div>
+
+        <div class="content-section success" style="background:#f4fdf4;">
+          <h4>🧬 重組蛋白生產</h4>
+          <p><strong>桿狀病毒表達系統（BEVS）：</strong></p>
+          <ul>
+            <li>可正確翻譯後修飾（糖基化、磷酸化）</li>
+            <li>表達量高（總蛋白30-50%）</li>
+            <li>商業化產品：流感疫苗（Flublok®）、HPV疫苗（Cervarix®部分）、凝血因子、單株抗體</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-section success" style="background:#f4fdf4; margin-top:12px;">
+        <h4>💊 抗菌肽與生物材料</h4>
+        <div class="two-column">
+          <div>
+            <p><strong>抗菌肽：</strong>Cecropin（抗革蘭氏陰性菌）、Moricin（抗陽性菌、真菌）、Lebocin、Gloverin，應對抗藥性危機</p>
+          </div>
+          <div>
+            <p><strong>絲蛋白：</strong>組織工程支架、傷口敷料、藥物載體、可吸收縫線，年產數十萬噸原料</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>四、為何選擇家蠶？</h3>
+
+      <table style="font-size:13px;">
+        <tr>
+          <th>項目</th>
+          <th>家蠶</th>
+          <th>果蠅</th>
+          <th>小鼠</th>
+        </tr>
+        <tr>
+          <td><strong>體型/取樣</strong></td>
+          <td>大，血淋巴300-500 μL</td>
+          <td>小，1-2 μL</td>
+          <td>中，1-2 mL</td>
+        </tr>
+        <tr>
+          <td><strong>成本</strong></td>
+          <td>極低（$0.1/隻）</td>
+          <td>低（$0.5）</td>
+          <td>高（$5-10）</td>
+        </tr>
+        <tr>
+          <td><strong>世代</strong></td>
+          <td>28-30天</td>
+          <td>10天</td>
+          <td>8-12週</td>
+        </tr>
+        <tr>
+          <td><strong>倫理</strong></td>
+          <td>無爭議</td>
+          <td>無爭議</td>
+          <td>有爭議</td>
+        </tr>
+        <tr>
+          <td><strong>最佳用途</strong></td>
+          <td style="background:#f4fdf4;"><strong>毒性初篩、蛋白生產、生物材料</strong></td>
+          <td><strong>機制解析</strong></td>
+          <td><strong>臨床前試驗</strong></td>
+        </tr>
+      </table>
+
+      <div class="content-section" style="background:#fffbf0; margin-top:12px;">
+        <p style="font-size:15px;">
+          家蠶結合<span class="emphasis">「核心機制保守」</span>與<span
+            class="emphasis">「實用性優勢」</span>，成為藥物開發早期篩選工具、重組蛋白工業化平台、生物材料可持續來源。<strong>鱗翅目研究不僅是學術興趣，更是具實際醫療應用價值的轉譯科學。</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide slide-content">
+      <h2>成蟲外部精細解剖</h2>
+
+      <div class="image-placeholder" style="min-height:200px;">
+        <div class="icon">🦋</div>
+        <div class="label">【建議插入圖片】</div>
+        <div class="description">成蟲全身結構（背/腹/側面觀）：頭部（複眼、觸角、口器）、胸部（翅、腿）、腹部（氣門、生殖器）</div>
+      </div>
+
+      <h3>一、頭部</h3>
+      <h4>1. 複眼（Compound eyes）</h4>
+      <p>由數千至數萬<span class="medical-term">小眼（ommatidia）</span>組成，每個小眼獨立光學單元</p>
+
+      <div class="two-column">
+        <div>
+          <h5>小眼結構（外→內）</h5>
+          <ul>
+            <li><strong>角膜：</strong>10-50 μm，透明幾丁質，n≈1.5，六角凸透鏡</li>
+            <li><strong>晶錐：</strong>4個晶錐細胞形成，第二級聚焦</li>
+            <li><strong>感桿束：</strong>8個視覺細胞微絨毛交織，直徑1-2 μm，長50-200 μm，含視紫質</li>
+            <li><strong>色素細胞：</strong>光學隔離防串擾</li>
+          </ul>
+
+          <div class="image-placeholder" style="min-height:100px;">
+            <div class="icon">👁️</div>
+            <div class="label">【建議插入圖片】</div>
+            <div class="description">小眼縱切面電顯：角膜、晶錐、感桿束、視覺細胞、色素細胞</div>
+          </div>
+        </div>
+
+        <div>
+          <h5>視覺功能</h5>
+          <ul>
+            <li><strong>視野：</strong>雙眼近360°</li>
+            <li><strong>空間解析度：</strong>小眼間角1-5°</li>
+            <li><strong>時間解析度：</strong>閃光融合頻率100-300 Hz（人類60 Hz）</li>
+            <li><strong>色覺：</strong>UV（340-380 nm）、藍（420-480）、綠/紅（520-600）三種視紫質</li>
+          </ul>
+          <p><strong>醫學應用：</strong>廣角微型內視鏡、運動偵測演算法用於手術機器人</p>
+        </div>
+      </div>
+
+      <h4>2. 觸角（Antennae）</h4>
+      <ul>
+        <li><strong>形態：</strong>蝶類棒狀，蛾類羽毛狀/絲狀，20-80節</li>
+        <li><strong>感覺器：</strong>毛形感器（揮發物）、腔錐感器（花香）、板形感器（費洛蒙，靈敏度10⁻¹² M）</li>
+        <li><strong>嗅覺受體：</strong>50-100個OR基因，每神經元表達1-2種</li>
+      </ul>
+
+      <h4>3. 虹吸式口器（Proboscis）</h4>
+      <ul>
+        <li>兩片大顎外葉特化，鉤毛連接成中空管，長度可達體長2-3倍，管徑50-200 μm</li>
+        <li>捲曲機制：血壓調控，靜止時彈性蛋白使其捲曲，攝食時血淋巴泵入伸直</li>
+      </ul>
+
+      <h3>二、胸部與翅膀</h3>
+      <h4>翅膀鱗片奈米結構</h4>
+      <p>單細胞形成扁平袋狀，長50-200 μm，寬20-100 μm，密度200-600片/mm²</p>
+
+      <div class="two-column">
+        <div>
+          <h5>超微結構</h5>
+          <ul>
+            <li><strong>縱脊：</strong>間距1-3 μm，高0.5-2 μm</li>
+            <li><strong>橫梁：</strong>連接縱脊，間距150-300 nm</li>
+            <li><strong>多層結構：</strong>閃蝶等具多層薄膜，層間距100-200 nm</li>
+          </ul>
+
+          <div class="image-placeholder" style="min-height:100px;">
+            <div class="icon">🔬</div>
+            <div class="label">【建議插入圖片】</div>
+            <div class="description">鱗片SEM與TEM：縱脊、橫梁3D排列、多層結構層間距</div>
+          </div>
+        </div>
+
+        <div>
+          <h5>色彩機制</h5>
+          <p><strong>化學色：</strong>黑色素、鱗翅目素、蝶呤、類胡蘿蔔素</p>
+          <p><strong>物理色：</strong></p>
+          <ul>
+            <li>多層干涉：Bragg's law (2nd cosθ=mλ)，產生金屬藍/綠</li>
+            <li>繞射光柵：週期結構產生光譜色</li>
+            <li>Rayleigh散射：奈米顆粒產生藍/紫</li>
+          </ul>
+          <p><strong>醫學應用：</strong>生物感測器（結構色變化偵測pH/葡萄糖）、抗反射塗層</p>
+        </div>
+      </div>
+
+      <h4>飛行肌</h4>
+      <ul>
+        <li><strong>直接飛行肌：</strong>附著翅基，調控角度</li>
+        <li><strong>間接飛行肌：</strong>DLM（縱肌）+DVM（背腹肌），變形胸廓驅動翅膀，飛行頻率蝶5-20 Hz、蛾20-80 Hz</li>
+      </ul>
+
+      <h3>三、腹部</h3>
+      <ul>
+        <li>10節（外觀7-8節），8對氣門（A1-A8）</li>
+        <li><strong>鼓膜器官：</strong>某些蛾類具有，偵測蝙蝠超音波20-100 kHz，30 m外可偵測</li>
+        <li><strong>生殖器：</strong>雄性抱握器、陽莖；雌性產卵管、交配囊，形態種特異性</li>
+        <li><strong>費洛蒙腺：</strong>雌蛾腹部末端，分泌長鏈醇/醛/酯類性費洛蒙</li>
+      </ul>
+    </div>
+
+    <!-- Continue with remaining slides -->
+    <!-- Due to length, I'll create slides 7-11 in a continuation -->
+
+    <!-- Slide 7 -->
+    <div class="slide slide-content">
+      <h2>內部器官系統生理學</h2>
+
+      <div class="image-placeholder" style="min-height:180px;">
+        <div class="icon">🫀</div>
+        <div class="label">【建議插入圖片】</div>
+        <div class="description">內臟背側解剖：背血管、消化道、馬氏管、生殖系統、氣管系統、神經索空間關係</div>
+      </div>
+
+      <h3>一、循環系統（開放式）</h3>
+      <h4>背血管</h4>
+      <ul>
+        <li><strong>心臟：</strong>腹部8-9腔室，每腔室具一對側孔（ostia，單向瓣），壁厚5-20 μm</li>
+        <li><strong>主動脈：</strong>胸至頭段，管狀無收縮</li>
+        <li><strong>調控：</strong>心臟神經節產生節律，自律收縮20-60次/分（靜止），飛行時100-150次/分</li>
+        <li><strong>輔助結構：</strong>背隔膜、輔助泵（觸角、翅基、腿部）</li>
+      </ul>
+
+      <h4>血淋巴</h4>
+      <ul>
+        <li><strong>血漿：</strong>水85-90%、離子、有機物（海藻糖、脂蛋白、胺基酸）、激素</li>
+        <li><strong>血球（0.1-5%體積）：</strong>漿血球（50-70%，吞噬）、顆粒血球（20-30%，釋放抗菌肽/酚氧化酶前體）、珠血球、原血球、油滴血球（合成PPO）</li>
+        <li><strong>功能：</strong>營養/激素運輸、免疫、傷口癒合，<strong>不運輸氧氣</strong></li>
+        <li>pH 6.5-7.5，滲透壓300-500 mOsm/kg</li>
+      </ul>
+
+      <h3>二、呼吸系統（氣管系統）</h3>
+      <h4>結構</h4>
+      <ul>
+        <li><strong>氣門：</strong>9對（T1+A1-A8），直徑50-200 μm，具濾毛、閉合瓣膜（肌肉控制）</li>
+        <li><strong>氣管：</strong>主氣管→次級氣管→微氣管（tracheoles，直徑0.2-1 μm），內襯幾丁質螺旋加厚防塌陷</li>
+        <li><strong>氣囊：</strong>飛行肌附近，協助通氣與減輕體重</li>
+      </ul>
+
+      <h4>功能</h4>
+      <ul>
+        <li>直接將O₂輸送至組織，CO₂排出</li>
+        <li>微氣管末端可充液體（滲透調節氧供應）</li>
+        <li>飛行時通氣增強：腹部泵動+翅膀運動壓縮胸部氣囊</li>
+      </ul>
+
+      <h3>三、消化系統</h3>
+      <ul>
+        <li><strong>前腸：</strong>咽→食道→嗉囊（儲存花蜜，可佔腹部相當體積）</li>
+        <li><strong>中腸：</strong>主要消化吸收，具盲囊增加面積、圍食膜保護腸壁，分泌蛋白酶/脂肪酶/碳水化合物酶</li>
+        <li><strong>後腸：</strong>水分與離子再吸收，<span class="medical-term">馬氏管</span>（4-6條）附著於中後腸交界，排泄代謝廢物（尿酸）</li>
+      </ul>
+
+      <h3>四、神經系統</h3>
+      <ul>
+        <li><strong>腦（前腦）：</strong>視葉（處理複眼信號）、前大腦（protocerebrum）</li>
+        <li><strong>中腦：</strong>觸角葉（嗅覺處理中樞）</li>
+        <li><strong>食道下神經節：</strong>控制口器、唾液腺</li>
+        <li><strong>胸神經節：</strong>3對，控制翅膀與腿運動</li>
+        <li><strong>腹神經索：</strong>連接各節段神經節</li>
+        <li><strong>神經傳導物：</strong>乙醯膽鹼、GABA、多巴胺、章魚胺</li>
+      </ul>
+
+      <h3>五、生殖系統</h3>
+      <h4>雄性</h4>
+      <ul>
+        <li>睪丸（成對）→輸精管→儲精囊→射精管</li>
+        <li>副腺：分泌精莢蛋白與營養物質</li>
+      </ul>
+
+      <h4>雌性</h4>
+      <ul>
+        <li>卵巢（成對，每個含4-8條卵巢管ovarioles）→輸卵管→總輸卵管</li>
+        <li>受精囊（spermatheca）：儲存精子可維持數月至終生</li>
+        <li>副腺：分泌卵殼黏液與保護物質</li>
+      </ul>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide slide-content">
+      <h2>臨床病例：毛毛蟲皮膚炎</h2>
+
+      <div class="content-section" style="background:#fff5f5; border-left-color:#c9302c;">
+        <h3>毒刺毛結構（Urticating setae）</h3>
+        <ul>
+          <li>中空管狀，長0.5-3 mm，直徑10-50 μm</li>
+          <li>尖端針狀，刺入皮膚後易斷裂</li>
+          <li>毒液腔基部連接腺體，受壓時毒液沿管注入</li>
+          <li>部分具微小倒鉤（難拔除）</li>
+        </ul>
+      </div>
+
+      <h3>一、毒液成分與藥理</h3>
+      <table>
+        <tr>
+          <th>成分</th>
+          <th>作用機制</th>
+          <th>臨床表現</th>
+        </tr>
+        <tr>
+          <td>組織胺<br>5-50 μg/mg</td>
+          <td>肥大細胞脫顆粒<br>H1/H2受體激活</td>
+          <td>立即性紅斑、風團、搔癢</td>
+        </tr>
+        <tr>
+          <td>血清素</td>
+          <td>5-HT受體激活</td>
+          <td>疼痛、搔癢</td>
+        </tr>
+        <tr>
+          <td>絲胺酸蛋白酶<br>透明質酸酶</td>
+          <td>分解細胞外基質<br>增加組織通透性</td>
+          <td>毒液擴散、水腫加劇</td>
+        </tr>
+        <tr>
+          <td>磷脂酶A₂</td>
+          <td>破壞細胞膜磷脂<br>釋放花生四烯酸</td>
+          <td>發炎反應、疼痛</td>
+        </tr>
+        <tr>
+          <td>神經肽</td>
+          <td>激活TRPV1等痛覺受體</td>
+          <td>劇烈灼痛</td>
+        </tr>
+        <tr>
+          <td>過敏原蛋白<br>15-70 kDa</td>
+          <td>IgE介導I型過敏<br>T細胞介導IV型過敏</td>
+          <td>遲發性丘疹、水疱</td>
+        </tr>
+      </table>
+
+      <h3>二、病理機制</h3>
+      <h4>第一階段：立即性反應（0-30分鐘）</h4>
+      <ul>
+        <li>刺毛刺入真皮層，毒液釋放</li>
+        <li>組織胺引發血管擴張、通透性↑</li>
+        <li><span class="medical-term">三聯徵</span>：紅斑（erythema）、風團（wheal）、搔癢（pruritus）</li>
+      </ul>
+
+      <h4>第二階段：遲發性反應（6-48小時）</h4>
+      <ul>
+        <li>炎症細胞浸潤（嗜酸性球、淋巴球）</li>
+        <li>丘疹、水疱、膿疱形成</li>
+        <li>局部淋巴結腫大</li>
+      </ul>
+
+      <div class="two-column">
+        <div>
+          <h3>三、臨床表現</h3>
+          <h4>局部症狀</h4>
+          <ul>
+            <li>劇烈疼痛與灼熱感</li>
+            <li>紅斑性皮疹，可融合成片</li>
+            <li>水疱或膿疱</li>
+            <li>強烈搔癢，持續數日</li>
+            <li>接觸部位可見刺毛殘留</li>
+          </ul>
+
+          <h4>系統性症狀（少見）</h4>
+          <ul>
+            <li>發燒、頭痛</li>
+            <li>噁心、嘔吐</li>
+            <li>淋巴結病變</li>
+            <li>過敏性休克（極罕見）</li>
+          </ul>
+        </div>
+
+        <div class="content-section" style="background:#f4fdf4; border-left-color:#3c763d;">
+          <h3>四、治療策略</h3>
+          <h4>即時處理</h4>
+          <ul>
+            <li><strong>移除刺毛：</strong>膠帶黏貼法，<strong>避免搓揉</strong></li>
+            <li><strong>清洗：</strong>大量冷水沖洗，避免熱水（加速毒液擴散）</li>
+            <li>冰敷減輕疼痛與腫脹</li>
+          </ul>
+
+          <h4>藥物治療</h4>
+          <p><strong>第一線：</strong>局部類固醇（hydrocortisone 1%）+ 口服抗組織胺（cetirizine/loratadine）</p>
+          <p><strong>嚴重病例：</strong>口服類固醇（prednisolone 0.5-1 mg/kg/day，3-5天）</p>
+          <p><strong>感染併發：</strong>局部/口服抗生素（如有膿疱）</p>
+          <p><strong>止痛：</strong>NSAIDs（ibuprofen）或acetaminophen</p>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h4>組織病理學</h4>
+        <p>皮膚切片：表皮海綿化、真皮嗜酸性球浸潤、血管周圍炎症細胞聚集、刺毛殘留（偏光顯微鏡下雙折射）</p>
+      </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide slide-content">
+      <h2>仿生醫學應用</h2>
+
+      <h3>一、翅膀鱗片奈米結構</h3>
+      <div class="two-column">
+        <div>
+          <h4>多層光子晶體</h4>
+          <ul>
+            <li>週期性奈米結構，層間距100-300 nm</li>
+            <li>選擇性反射特定波長，產生結構色</li>
+            <li><strong>醫學應用：</strong>生物感測器，利用結構色變化偵測pH、葡萄糖、蛋白質濃度</li>
+          </ul>
+
+          <h4>疏水自清潔表面</h4>
+          <ul>
+            <li>奈米脊狀突起，水接觸角>150°</li>
+            <li><strong>醫療器材：</strong>導管、人工血管表面塗層，減少血栓與細菌附著</li>
+            <li><strong>藥物輸送：</strong>模仿鱗片微結構設計控釋載體</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="image-placeholder" style="min-height:120px;">
+            <div class="icon">🔬</div>
+            <div class="label">【建議插入圖片】</div>
+            <div class="description">鱗片奈米結構應用示意：多層干涉產生色彩變化用於感測、疏水表面微結構</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>二、複眼光學系統</h3>
+      <ul>
+        <li><strong>廣角視野：</strong>近360°，每個小眼負責不同方向</li>
+        <li><strong>運動偵測：</strong>高時間解析度</li>
+        <li><strong>內視鏡設計：</strong>模仿複眼開發超廣角微型內視鏡</li>
+        <li><strong>機器視覺：</strong>運動偵測演算法用於手術機器人、輔助診斷系統</li>
+      </ul>
+
+      <h3>三、變態機制的醫學啟示</h3>
+      <div class="two-column">
+        <div class="content-section">
+          <h4>幹細胞與組織再生</h4>
+          <ul>
+            <li>成蟲盤細胞具多能性，類似胚胎幹細胞</li>
+            <li>研究Hox基因、Wnt路徑</li>
+            <li><strong>應用：</strong>誘導iPSC分化為特定組織</li>
+          </ul>
+
+          <h4>程序性細胞死亡</h4>
+          <ul>
+            <li>蛹期大規模凋亡機制</li>
+            <li>Ecdysone作為凋亡誘導劑</li>
+            <li><strong>應用：</strong>癌症治療，選擇性誘導腫瘤細胞凋亡</li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h4>絲蛋白生物材料</h4>
+          <ul>
+            <li>蠶絲蛋白（Fibroin）：優異生物相容性、可降解</li>
+            <li>機械性質：高強度、韌性佳、可調控降解速率</li>
+            <li><strong>組織工程：</strong>骨骼、軟骨、韌帶支架</li>
+            <li><strong>傷口敷料：</strong>促進癒合、抗菌</li>
+            <li><strong>藥物載體：</strong>控制釋放，可負載蛋白質藥物</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>四、天然產物與藥物開發</h3>
+      <ul>
+        <li><strong>防禦性化學物質：</strong>部分幼蟲從植物獲取毒素（如cardiac glycosides）</li>
+        <li><strong>抗癌潛力：</strong>某些生物鹼具細胞毒性，研究作為抗腫瘤先導化合物</li>
+        <li><strong>神經藥理：</strong>費洛蒙類似物研究，開發新型神經調節劑</li>
+        <li><strong>抗菌肽：</strong>鱗翅目免疫肽（如cecropin）具廣效抗菌活性，應對抗藥性細菌</li>
+      </ul>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide slide-content">
+      <h2>鱗翅目作為醫學研究模型</h2>
+
+      <h3>一、神經科學研究</h3>
+      <div class="two-column">
+        <div class="content-section">
+          <h4>嗅覺系統模型</h4>
+          <ul>
+            <li>觸角葉結構類似哺乳類嗅球</li>
+            <li>氣味編碼機制研究，理解嗅覺神經迴路</li>
+            <li><strong>臨床意義：</strong>神經退化性疾病（阿茲海默症）早期嗅覺喪失機制</li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h4>學習與記憶</h4>
+          <ul>
+            <li>蛾類能學習關聯氣味與獎勵（古典制約）</li>
+            <li>研究突觸可塑性與LTP</li>
+            <li><strong>應用：</strong>記憶障礙治療策略</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>二、發育生物學與遺傳學</h3>
+      <ul>
+        <li><strong>模式生物：</strong>煙草天蛾（<span style="font-style:italic;">Manduca sexta</span>）、家蠶（<span
+            style="font-style:italic;">Bombyx mori</span>）基因體已定序</li>
+        <li><strong>Hox基因研究：</strong>體節發育與器官定位的基因調控</li>
+        <li><strong>表觀遺傳學：</strong>變態過程中DNA甲基化與組蛋白修飾</li>
+        <li><strong>先天免疫：</strong>昆蟲免疫系統研究，發現Toll受體（1995諾貝爾獎）</li>
+        <li><strong>臨床轉譯：</strong>先天免疫缺陷疾病治療、抗菌肽開發</li>
+      </ul>
+
+      <h3>三、藥物篩選與毒理學</h3>
+      <div class="two-column">
+        <div class="content-section">
+          <h4>昆蟲細胞株</h4>
+          <ul>
+            <li>Sf9、Sf21細胞（源自草地貪夜蛾）</li>
+            <li>用於重組蛋白表達（疫苗、抗體）</li>
+            <li><strong>桿狀病毒表達系統：</strong>生產複雜醫療蛋白、HPV疫苗</li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h4>藥物毒性測試</h4>
+          <ul>
+            <li>替代哺乳動物（3R原則 - Replacement）</li>
+            <li>快速篩選神經毒性、發育毒性</li>
+            <li>成本低、倫理爭議小</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>四、內分泌學研究</h3>
+      <ul>
+        <li><strong>蛻皮激素（Ecdysteroids）：</strong>類固醇激素，調控蛻皮與變態</li>
+        <li><strong>保幼激素（JH）：</strong>維持幼蟲特徵，抑制變態</li>
+        <li><strong>訊息傳遞研究：</strong>核受體、訊息轉導路徑</li>
+        <li><strong>醫學應用：</strong>類固醇受體相關疾病（前列腺癌、乳癌）治療</li>
+      </ul>
+
+      <h3>五、環境醫學與公共衛生</h3>
+      <ul>
+        <li><strong>環境指標：</strong>鱗翅目對農藥、重金屬敏感，作為環境污染生物指標</li>
+        <li><strong>氣候變遷研究：</strong>物種分布變化反映全球暖化影響</li>
+        <li><strong>人類健康：</strong>環境污染物暴露與疾病風險評估</li>
+      </ul>
+
+      <div class="content-section" style="background:#f4fdf4; border-left-color:#3c763d;">
+        <h3>重要研究成果</h3>
+        <p><strong>1995 諾貝爾獎：</strong>在果蠅中發現先天免疫Toll受體，開創免疫學新領域</p>
+        <p><strong>基因治療：</strong>桿狀病毒載體系統用於基因遞送</p>
+        <p><strong>疫苗生產：</strong>昆蟲細胞株大規模生產重組蛋白疫苗（如HPV疫苗）</p>
+      </div>
+    </div>
+
+    <!-- Slide 11: Conclusion -->
+    <div class="slide slide-content">
+      <h2>結論：從昆蟲學到轉譯醫學</h2>
+
+      <div class="content-section"
+        style="background:linear-gradient(135deg, #2e6da4, #5a7a94); color:white; padding:25px; text-align:center;">
+        <h3 style="color:white; font-size:30px; margin-bottom:15px;">🦋 鱗翅目的多重醫學價值 ⚕️</h3>
+      </div>
+
+      <div class="two-column" style="margin-top:20px;">
+        <div class="content-section">
+          <h3>🔬 基礎研究</h3>
+          <ul>
+            <li>發育生物學模型</li>
+            <li>神經科學研究</li>
+            <li>內分泌學研究</li>
+            <li>免疫學研究</li>
+            <li>遺傳學與表觀遺傳學</li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h3>⚕️ 臨床醫學</h3>
+          <ul>
+            <li>毛毛蟲皮膚炎診療</li>
+            <li>過敏免疫疾病</li>
+            <li>環境醫學</li>
+            <li>職業病學</li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h3>💊 藥物開發</h3>
+          <ul>
+            <li>天然產物篩選</li>
+            <li>抗菌肽開發</li>
+            <li>抗癌藥物先導化合物</li>
+            <li>藥物毒性測試平台</li>
+            <li>重組蛋白生產</li>
+          </ul>
+        </div>
+
+        <div class="content-section">
+          <h3>🔧 生物醫學工程</h3>
+          <ul>
+            <li>仿生材料設計</li>
+            <li>奈米醫學</li>
+            <li>生物感測器</li>
+            <li>組織工程支架</li>
+            <li>醫療器材設計</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-section" style="margin-top:20px;">
+        <h3>🎓 對醫學教育的啟示</h3>
+        <ul>
+          <li><strong>比較解剖學：</strong>理解器官系統的演化與功能</li>
+          <li><strong>病理生理學：</strong>毒素作用機制與臨床表現</li>
+          <li><strong>分子醫學：</strong>基因調控、訊息傳遞、細胞分化</li>
+          <li><strong>轉譯研究：</strong>從基礎發現到臨床應用的完整路徑</li>
+        </ul>
+      </div>
+
+      <div class="content-section"
+        style="background:#f4fdf4; border-left-color:#3c763d; margin-top:20px; padding:20px;">
+        <h3 style="text-align:center; font-size:24px; color:#1a4d7a;">未來展望</h3>
+        <p style="font-size:17px; text-align:center; margin-top:12px;">
+          隨著基因體學、蛋白質組學、代謝組學技術的發展，鱗翅目研究將在<span class="emphasis">精準醫學</span>、<span class="emphasis">組織再生生物學</span>、<span
+            class="emphasis">個人化治療</span>等領域發揮更大作用。
+        </p>
+      </div>
+
+      <div
+        style="text-align:center; margin-top:25px; padding:20px; background:white; border-radius:8px; border:2px solid #1a4d7a;">
+        <p style="font-size:22px; font-weight:700; color:#1a4d7a;">
+          🦋 小小昆蟲，蘊含巨大醫學智慧 🔬
+        </p>
+        <p style="font-size:16px; margin-top:12px; color:#666;">
+          從解剖結構到分子機制，從臨床病例到藥物開發
+        </p>
+        <p style="font-size:16px; color:#666;">
+          鱗翅目為醫學研究開啟無限可能
+        </p>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <button class="nav-button prev-button" onclick="changeSlide(-1)">‹</button>
+  <button class="nav-button next-button" onclick="changeSlide(1)">›</button>
+  <div class="slide-counter">
+    <span id="current-slide">1</span> / <span id="total-slides">12</span>
+  </div>
+  <button class="fullscreen-button" onclick="toggleFullscreen()">🖥️ 全螢幕</button>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    document.getElementById('total-slides').textContent = totalSlides;
+
+    function showSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (n + totalSlides) % totalSlides;
+      slides[currentSlide].classList.add('active');
+      document.getElementById('current-slide').textContent = currentSlide + 1;
+      slides[currentSlide].scrollTop = 0;
+    }
+
+    function changeSlide(direction) {
+      showSlide(currentSlide + direction);
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        changeSlide(-1);
+      } else if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === ' ') {
+        event.preventDefault();
+        changeSlide(1);
+      } else if (event.key === 'Home') {
+        showSlide(0);
+      } else if (event.key === 'End') {
+        showSlide(totalSlides - 1);
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+    document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchEndX < touchStartX - 50) changeSlide(1);
+      if (touchEndX > touchStartX + 50) changeSlide(-1);
+    });
+  </script>
+</body>
+
+</html>
